@@ -1,0 +1,27 @@
+﻿@model GamerCR.Mvc.Models.Videojuego
+
+<h2>Eliminar Videojuego</h2>
+
+<h4>¿Desea eliminar este registro?</h4>
+
+<hr />
+
+<p><strong>Nombre:</strong> @Model.Nombre</p>
+
+<p><strong>Categoría:</strong> @Model.Categoria</p>
+
+<p><strong>Precio:</strong> ₡@Model.Precio</p>
+
+<form asp-action="Delete">
+
+    <input asp-for="Id" type="hidden" />
+
+    <button type="submit" class="btn btn-danger">
+        Eliminar
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

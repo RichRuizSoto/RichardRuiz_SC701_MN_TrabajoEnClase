@@ -1,0 +1,52 @@
+# Build results
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# NuGet
+packages/
+*.nupkg
+
+# Publish output
+publish/
+
+# Test results
+TestResults/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# IIS Express
+iisexpress/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Secrets
+appsettings.Development.json
+secrets.json
+
+# Entity Framework
+*.dbmdl
+
+# Coverage
+coverage/
+*.coverage
+*.coveragexml

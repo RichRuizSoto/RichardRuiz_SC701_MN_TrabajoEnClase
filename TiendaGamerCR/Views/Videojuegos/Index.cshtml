@@ -1,0 +1,95 @@
+﻿@model IEnumerable<GamerCR.Mvc.Models.Videojuego>
+
+@functions {
+    string ObtenerTipo(decimal precio)
+    {
+        return precio > 50000 ? "Premium" : "Regular";
+    }
+}
+
+<h2>Catálogo de Videojuegos</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Nuevo Videojuego
+    </a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Clasificación</th>
+            <th>Tipo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Nombre</td>
+
+                <td>@item.Categoria</td>
+
+                <td>
+
+                    @{
+                        string descripcion = item.Categoria switch
+                        {
+                            "Acción" => "Juego de acción",
+                            "Deportes" => "Juego deportivo",
+                            "Aventura" => "Juego de aventura",
+                            _ => "Otra categoría"
+                        };
+                    }
+
+                    @descripcion
+
+                </td>
+
+                <td>₡@item.Precio</td>
+
+                <td>
+
+                    @if (item.Precio > 50000)
+                    {
+                        <span>Juego Premium</span>
+                    }
+                    else
+                    {
+                        <span>Precio Regular</span>
+                    }
+
+                </td>
+
+                <td>
+                    @ObtenerTipo(item.Precio)
+                </td>
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">
+                        Detalles
+                    </a>
+                    |
+                    <a asp-action="Edit" asp-route-id="@item.Id">
+                        Editar
+                    </a>
+                    |
+                    <a asp-action="Delete" asp-route-id="@item.Id">
+                        Eliminar
+                    </a>
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

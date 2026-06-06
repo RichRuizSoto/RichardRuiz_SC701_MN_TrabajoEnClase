@@ -1,0 +1,33 @@
+﻿@model GamerCR.Mvc.Models.Videojuego
+
+<h2>Editar Videojuego</h2>
+
+<form asp-action="Edit">
+
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Categoría</label>
+
+        <select asp-for="Categoria" class="form-control">
+            <option>Acción</option>
+            <option>Deportes</option>
+            <option>Aventura</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Precio</label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-warning">
+        Actualizar
+    </button>
+
+</form>
